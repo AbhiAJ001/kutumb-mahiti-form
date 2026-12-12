@@ -174,7 +174,6 @@
 
     let currentLang = "mr";
 
-    // UI Translations (Values sent to backend are ALWAYS English)
     const i18n = {
       mr: {
         formTitle: "शिरपुर शहर व तालुका नातेवाईक",
@@ -258,44 +257,43 @@
       }
     };
 
-    // Dropdown Options: `value` is ALWAYS English for backend consistency
     const workOptionsHead = [
-      { value: "Farming", mr: "शेती", en: "Farming" },
-      { value: "Job", mr: "नोकरी", en: "Job" },
-      { value: "Business", mr: "व्यवसाय", en: "Business" },
-      { value: "Labor", mr: "मजुरी", en: "Labor" },
-      { value: "Retired", mr: "निवृत्त", en: "Retired" },
-      { value: "Other", mr: "इतर", en: "Other" }
+      { key: "Farming", mr: "शेती", en: "Farming" },
+      { key: "Job", mr: "नोकरी", en: "Job" },
+      { key: "Business", mr: "व्यवसाय", en: "Business" },
+      { key: "Labor", mr: "मजुरी", en: "Labor" },
+      { key: "Retired", mr: "निवृत्त", en: "Retired" },
+      { key: "Other", mr: "इतर", en: "Other" }
     ];
 
     const workOptionsMember = [
-      { value: "Job", mr: "नोकरी", en: "Job" },
-      { value: "Business", mr: "व्यवसाय", en: "Business" },
-      { value: "Farming", mr: "शेती", en: "Farming" },
-      { value: "Student", mr: "विद्यार्थी", en: "Student" },
-      { value: "Homemaker", mr: "गृहिणी", en: "Homemaker" },
-      { value: "Retired", mr: "निवृत्त", en: "Retired" },
-      { value: "Other", mr: "इतर", en: "Other" }
+      { key: "Job", mr: "नोकरी", en: "Job" },
+      { key: "Business", mr: "व्यवसाय", en: "Business" },
+      { key: "Farming", mr: "शेती", en: "Farming" },
+      { key: "Student", mr: "विद्यार्थी", en: "Student" },
+      { key: "Homemaker", mr: "गृहिणी", en: "Homemaker" },
+      { key: "Retired", mr: "निवृत्त", en: "Retired" },
+      { key: "Other", mr: "इतर", en: "Other" }
     ];
 
     const educationOptions = [
-      { value: "Child (Not in School)", mr: "लहान मूल (शाळेत नाही)", en: "Child (Not in School)" },
-      { value: "Illiterate", mr: "अशिक्षित", en: "Illiterate" },
-      { value: "Primary (1st - 7th)", mr: "प्राथमिक (१ली - ७वी)", en: "Primary (1st - 7th)" },
-      { value: "Secondary (8th - 9th)", mr: "माध्यमिक (८वी - ९वी)", en: "Secondary (8th - 9th)" },
-      { value: "10th Pass", mr: "१०वी पास", en: "10th Pass" },
-      { value: "12th Pass", mr: "१२वी पास", en: "12th Pass" },
-      { value: "Diploma / ITI", mr: "डिप्लोमा / आयटीआय", en: "Diploma / ITI" },
-      { value: "Graduate", mr: "पदवीधर (Graduate)", en: "Graduate" },
-      { value: "Post Graduate", mr: "पदव्युत्तर (Post Graduate)", en: "Post Graduate" },
-      { value: "Other", mr: "इतर", en: "Other" }
+      { key: "Child", mr: "लहान मूल (शाळेत नाही)", en: "Child (Not in School)" },
+      { key: "Illiterate", mr: "अशिक्षित", en: "Illiterate" },
+      { key: "Primary", mr: "प्राथमिक (१ली - ७वी)", en: "Primary (1st - 7th)" },
+      { key: "Secondary", mr: "माध्यमिक (८वी - ९वी)", en: "Secondary (8th - 9th)" },
+      { key: "10th", mr: "१०वी पास", en: "10th Pass" },
+      { key: "12th", mr: "१२वी पास", en: "12th Pass" },
+      { key: "Diploma", mr: "डिप्लोमा / आयटीआय", en: "Diploma / ITI" },
+      { key: "Graduate", mr: "पदवीधर", en: "Graduate" },
+      { key: "PostGraduate", mr: "पदव्युत्तर", en: "Post Graduate" },
+      { key: "Other", mr: "इतर", en: "Other" }
     ];
 
     const maritalOptions = [
-      { value: "Married", mr: "विवाहित", en: "Married" },
-      { value: "Unmarried", mr: "अविवाहित", en: "Unmarried" },
-      { value: "Widow / Widower", mr: "विधवा / विधुर", en: "Widow / Widower" },
-      { value: "Other", mr: "इतर", en: "Other" }
+      { key: "Married", mr: "विवाहित", en: "Married" },
+      { key: "Unmarried", mr: "अविवाहित", en: "Unmarried" },
+      { key: "WidowWidower", mr: "विधवा / विधुर", en: "Widow / Widower" },
+      { key: "Other", mr: "इतर", en: "Other" }
     ];
 
     const memberCountInput = document.getElementById("memberCount");
@@ -315,14 +313,19 @@
     const headOtherWork = document.getElementById("headOtherWork");
 
     function populateSelect(selectEl, optionsList, preserveValue = true) {
-      const prevVal = preserveValue ? selectEl.value : "";
+      const prevKey = preserveValue ? selectEl.value : "";
       const t = i18n[currentLang];
       selectEl.innerHTML = `<option value="">${t.selectOpt}</option>` +
-        optionsList.map(opt => `<option value="${opt.value}">${opt[currentLang]}</option>`).join("");
-      if (prevVal) selectEl.value = prevVal;
+        optionsList.map(opt => `<option value="${opt.key}">${opt[currentLang]}</option>`).join("");
+      if (prevKey) selectEl.value = prevKey;
     }
 
-    // Section 1 conditional fields for Head's Work
+    // Returns the visible label in the currently selected language
+    function getSelectedLabel(selectEl) {
+      if (!selectEl.value) return "";
+      return selectEl.options[selectEl.selectedIndex].text;
+    }
+
     mainOccupation.addEventListener("change", () => {
       const val = mainOccupation.value;
       const isJobOrBiz = val === "Job" || val === "Business";
@@ -443,7 +446,6 @@
       document.documentElement.lang = lang;
       const t = i18n[lang];
 
-      // Toggle button styles
       const btnMr = document.getElementById("langMr");
       const btnEn = document.getElementById("langEn");
       if (lang === "mr") {
@@ -454,7 +456,6 @@
         btnMr.className = "px-3.5 py-1.5 text-sm font-semibold rounded-lg text-indigo-100 hover:text-white transition";
       }
 
-      // Static labels & placeholders
       document.title = t.formTitle;
       document.getElementById("formTitle").textContent = t.formTitle;
       document.getElementById("formSubtitle").textContent = t.formSubtitle;
@@ -484,10 +485,8 @@
       document.getElementById("successMsg").textContent = t.successMsg;
       document.getElementById("newEntryBtn").textContent = t.newEntryBtn;
 
-      // Update Section 1 dropdown while preserving selected value
       populateSelect(mainOccupation, workOptionsHead, true);
 
-      // Update all existing member cards while preserving typed/selected values
       Array.from(membersContainer.children).forEach((card, i) => {
         card.querySelector(".member-title").textContent = `${t.memberWord} ${i + 1}`;
         card.querySelector(".remove-btn").textContent = t.removeBtn;
@@ -549,12 +548,12 @@
       const members = Array.from(membersContainer.children).map((card) => ({
         name: card.querySelector(".m-name").value.trim(),
         age: card.querySelector(".m-age").value,
-        education: card.querySelector(".m-education").value,
-        occupation: card.querySelector(".m-occupation").value,
+        education: getSelectedLabel(card.querySelector(".m-education")),
+        occupation: getSelectedLabel(card.querySelector(".m-occupation")),
         otherWork: card.querySelector(".m-other-work").value.trim(),
         orgName: card.querySelector(".m-org").value.trim(),
         workCity: card.querySelector(".m-city").value.trim(),
-        maritalStatus: card.querySelector(".m-marital").value
+        maritalStatus: getSelectedLabel(card.querySelector(".m-marital"))
       }));
 
       const payload = {
@@ -562,7 +561,7 @@
         headName: document.getElementById("headName").value.trim(),
         headAge: document.getElementById("headAge").value,
         mobile: document.getElementById("mobile").value.trim(),
-        mainOccupation: mainOccupation.value,
+        mainOccupation: getSelectedLabel(mainOccupation),
         headOrgName: headOrg.value.trim(),
         headWorkCity: headCity.value.trim(),
         headOtherWork: headOtherWork.value.trim(),
@@ -611,7 +610,6 @@
       familyForm.classList.remove("hidden");
     }
 
-    // Initialize in Marathi
     populateSelect(mainOccupation, workOptionsHead, false);
     syncMemberCards(1);
   </script>
