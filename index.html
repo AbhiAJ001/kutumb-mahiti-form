@@ -24,19 +24,35 @@
 <body class="bg-slate-100 text-slate-800 min-h-screen py-6 px-3 sm:px-6">
 
   <div class="max-w-2xl mx-auto">
-    <!-- Header -->
+    <!-- Header with Language Switcher -->
     <div class="bg-indigo-700 text-white rounded-t-2xl p-6 shadow-md">
-      <h1 class="text-2xl sm:text-3xl font-bold">शिरपुर शहर व तालुका नातेवाईक</h1>
-      <p class="text-indigo-100 text-sm mt-1">कृपया कुटुंबाची व सर्व सदस्यांची अचूक माहिती मराठीत किंवा इंग्रजीत भरा.</p>
+      <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
+        <div>
+          <h1 id="formTitle" class="text-2xl sm:text-3xl font-bold">शिरपुर शहर व तालुका नातेवाईक</h1>
+          <p id="formSubtitle" class="text-indigo-100 text-sm mt-1">कृपया कुटुंबाची व सर्व सदस्यांची अचूक माहिती भरा.</p>
+        </div>
+
+        <!-- Language Toggle -->
+        <div class="inline-flex bg-indigo-900/60 p-1 rounded-xl self-start shrink-0">
+          <button type="button" id="langMr" onclick="setLanguage('mr')"
+            class="px-3.5 py-1.5 text-sm font-semibold rounded-lg bg-white text-indigo-700 transition">
+            मराठी
+          </button>
+          <button type="button" id="langEn" onclick="setLanguage('en')"
+            class="px-3.5 py-1.5 text-sm font-semibold rounded-lg text-indigo-100 hover:text-white transition">
+            English
+          </button>
+        </div>
+      </div>
     </div>
 
-    <!-- Success Screen (Hidden by default) -->
+    <!-- Success Screen -->
     <div id="successBox" class="hidden bg-white rounded-b-2xl p-8 shadow-md text-center">
       <div class="w-16 h-16 bg-emerald-100 text-emerald-600 rounded-full flex items-center justify-center mx-auto mb-4 text-3xl font-bold">✓</div>
-      <h2 class="text-2xl font-bold text-slate-800">धन्यवाद!</h2>
-      <p class="text-slate-600 mt-2">तुमच्या कुटुंबाची माहिती यशस्वीरित्या नोंदवली गेली आहे.</p>
+      <h2 id="successTitle" class="text-2xl font-bold text-slate-800">धन्यवाद!</h2>
+      <p id="successMsg" class="text-slate-600 mt-2">तुमच्या कुटुंबाची माहिती यशस्वीरित्या नोंदवली गेली आहे.</p>
       <p id="familyIdDisplay" class="text-sm font-medium text-indigo-600 mt-2"></p>
-      <button type="button" onclick="resetForm()" class="mt-6 px-6 py-3 bg-indigo-600 hover:bg-indigo-700 text-white font-semibold rounded-xl transition">
+      <button type="button" id="newEntryBtn" onclick="resetForm()" class="mt-6 px-6 py-3 bg-indigo-600 hover:bg-indigo-700 text-white font-semibold rounded-xl transition">
         नवीन कुटुंबाची माहिती भरा
       </button>
     </div>
@@ -47,23 +63,29 @@
       <!-- Section 1: Main Family Details -->
       <section class="space-y-4">
         <div class="border-b border-slate-200 pb-2">
-          <h2 class="text-lg font-bold text-indigo-700">भाग १: कुटुंबाची मुख्य माहिती</h2>
+          <h2 id="sec1Title" class="text-lg font-bold text-indigo-700">भाग १: कुटुंबाची मुख्य माहिती</h2>
         </div>
 
         <div>
-          <label class="block text-sm font-semibold mb-1" for="village">१. गावाचे नाव <span class="text-red-500">*</span></label>
+          <label class="block text-sm font-semibold mb-1" for="village">
+            <span id="lblVillage">१. गावाचे नाव</span> <span class="text-red-500">*</span>
+          </label>
           <input type="text" id="village" required placeholder="उदा. शिरपूर"
             class="w-full rounded-xl border border-slate-300 px-4 py-2.5 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
           <div class="sm:col-span-2">
-            <label class="block text-sm font-semibold mb-1" for="headName">२. कुटुंब प्रमुखाचे संपूर्ण नाव <span class="text-red-500">*</span></label>
+            <label class="block text-sm font-semibold mb-1" for="headName">
+              <span id="lblHeadName">२. कुटुंब प्रमुखाचे संपूर्ण नाव</span> <span class="text-red-500">*</span>
+            </label>
             <input type="text" id="headName" required placeholder="उदा. राजेश पाटील"
               class="w-full rounded-xl border border-slate-300 px-4 py-2.5 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
           </div>
           <div>
-            <label class="block text-sm font-semibold mb-1" for="headAge">३. प्रमुखाचे वय <span class="text-red-500">*</span></label>
+            <label class="block text-sm font-semibold mb-1" for="headAge">
+              <span id="lblHeadAge">३. प्रमुखाचे वय</span> <span class="text-red-500">*</span>
+            </label>
             <input type="number" id="headAge" required min="18" max="120" placeholder="उदा. ४५"
               class="w-full rounded-xl border border-slate-300 px-4 py-2.5 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
           </div>
@@ -71,55 +93,75 @@
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
-            <label class="block text-sm font-semibold mb-1" for="mobile">४. मोबाईल नंबर <span class="text-red-500">*</span></label>
+            <label class="block text-sm font-semibold mb-1" for="mobile">
+              <span id="lblMobile">४. मोबाईल नंबर</span> <span class="text-red-500">*</span>
+            </label>
             <input type="tel" id="mobile" required pattern="[0-9]{10}" maxlength="10" placeholder="१० अंकी मोबाईल नंबर"
               class="w-full rounded-xl border border-slate-300 px-4 py-2.5 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
           </div>
           <div>
-            <label class="block text-sm font-semibold mb-1" for="mainOccupation">५. कुटुंबाचा मुख्य व्यवसाय <span class="text-red-500">*</span></label>
+            <label class="block text-sm font-semibold mb-1" for="mainOccupation">
+              <span id="lblMainWork">५. काम</span> <span class="text-red-500">*</span>
+            </label>
             <select id="mainOccupation" required
               class="w-full rounded-xl border border-slate-300 px-4 py-2.5 bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500">
-              <option value="">-- निवडा --</option>
-              <option value="शेती">शेती</option>
-              <option value="नोकरी">नोकरी</option>
-              <option value="व्यवसाय">व्यवसाय</option>
-              <option value="शेती व व्यवसाय">शेती व व्यवसाय</option>
-              <option value="मजुरी">मजुरी</option>
-              <option value="इतर">इतर</option>
             </select>
           </div>
+        </div>
+
+        <!-- Conditional Head Work Details (Job / Business) -->
+        <div id="headWorkDetails" class="hidden grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2 border-t border-slate-100">
+          <div>
+            <label class="block text-sm font-semibold mb-1" for="headOrg">
+              <span id="lblHeadOrg">कंपनी / संस्था / व्यवसायाचे नाव</span> <span class="text-red-500">*</span>
+            </label>
+            <input type="text" id="headOrg" placeholder="उदा. TCS / स्वतःचे दुकान"
+              class="w-full rounded-xl border border-slate-300 px-4 py-2.5 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+          </div>
+          <div>
+            <label class="block text-sm font-semibold mb-1" for="headCity">
+              <span id="lblHeadCity">कामाचे शहर / ठिकाण</span> <span class="text-red-500">*</span>
+            </label>
+            <input type="text" id="headCity" placeholder="उदा. पुणे, मुंबई, धुळे"
+              class="w-full rounded-xl border border-slate-300 px-4 py-2.5 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+          </div>
+        </div>
+
+        <!-- Conditional Head Other Work Textbox -->
+        <div id="headOtherWorkBox" class="hidden pt-2 border-t border-slate-100">
+          <label class="block text-sm font-semibold mb-1" for="headOtherWork">
+            <span id="lblHeadOtherWork">इतर कामाचा तपशील लिहा</span> <span class="text-red-500">*</span>
+          </label>
+          <input type="text" id="headOtherWork" placeholder="तुम्ही काय काम करता ते येथे लिहा"
+            class="w-full rounded-xl border border-slate-300 px-4 py-2.5 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
         </div>
       </section>
 
       <!-- Section 2: Dynamic Family Members -->
       <section class="space-y-4">
         <div class="border-b border-slate-200 pb-2">
-          <h2 class="text-lg font-bold text-indigo-700">भाग २: कुटुंबातील इतर सदस्यांची माहिती</h2>
-          <p class="text-xs text-slate-500 mt-0.5">कुटुंब प्रमुख सोडून घरात राहणाऱ्या इतर सदस्यांची संख्या टाका.</p>
+          <h2 id="sec2Title" class="text-lg font-bold text-indigo-700">भाग २: कुटुंबातील इतर सदस्यांची माहिती</h2>
+          <p id="sec2Subtitle" class="text-xs text-slate-500 mt-0.5">कुटुंब प्रमुख सोडून घरात राहणाऱ्या इतर सदस्यांची संख्या टाका.</p>
         </div>
 
         <div class="bg-indigo-50 border border-indigo-100 rounded-xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-          <label class="text-sm font-semibold text-indigo-900" for="memberCount">
+          <label id="lblMemberCount" class="text-sm font-semibold text-indigo-900" for="memberCount">
             इतर सदस्यांची संख्या (कुटुंब प्रमुख सोडून):
           </label>
           <input type="number" id="memberCount" min="0" max="20" value="1"
             class="w-28 rounded-xl border border-indigo-300 px-3 py-2 text-center font-bold text-lg bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500" />
         </div>
 
-        <!-- Member Cards Container -->
         <div id="membersContainer" class="space-y-4"></div>
 
-        <!-- Quick Add Member Button -->
         <button type="button" id="addMemberBtn"
           class="w-full py-2.5 border-2 border-dashed border-indigo-300 text-indigo-700 font-semibold rounded-xl hover:bg-indigo-50 transition">
           + आणखी एक सदस्य जोडा
         </button>
       </section>
 
-      <!-- Error Message Box -->
       <div id="errorBox" class="hidden bg-red-50 border border-red-200 text-red-700 px-4 py-3 rounded-xl text-sm"></div>
 
-      <!-- Submit Button -->
       <button type="submit" id="submitBtn"
         class="w-full py-3.5 bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-lg rounded-xl shadow-md transition disabled:opacity-60">
         माहिती सबमिट करा
@@ -130,6 +172,132 @@
   <script>
     const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwzZ5WUoljJmMBH_lvfYQXP5GEmb4LvYXYHRyEL7hkQXJaqtZtypjaDYj0IqPJ0Tp_u/exec";
 
+    let currentLang = "mr";
+
+    // UI Translations (Values sent to backend are ALWAYS English)
+    const i18n = {
+      mr: {
+        formTitle: "शिरपुर शहर व तालुका नातेवाईक",
+        formSubtitle: "कृपया कुटुंबाची व सर्व सदस्यांची अचूक माहिती भरा.",
+        sec1Title: "भाग १: कुटुंबाची मुख्य माहिती",
+        lblVillage: "१. गावाचे नाव",
+        phVillage: "उदा. शिरपूर",
+        lblHeadName: "२. कुटुंब प्रमुखाचे संपूर्ण नाव",
+        phHeadName: "उदा. राजेश पाटील",
+        lblHeadAge: "३. प्रमुखाचे वय",
+        phHeadAge: "उदा. ४५",
+        lblMobile: "४. मोबाईल नंबर",
+        phMobile: "१० अंकी मोबाईल नंबर",
+        lblMainWork: "५. काम",
+        lblOrg: "कंपनी / संस्था / व्यवसायाचे नाव",
+        phOrg: "उदा. TCS / स्वतःचे दुकान",
+        lblCity: "कामाचे शहर / ठिकाण",
+        phCity: "उदा. पुणे, मुंबई, धुळे",
+        lblOtherWork: "इतर कामाचा तपशील लिहा",
+        phOtherWork: "तुम्ही काय काम करता ते येथे लिहा",
+        sec2Title: "भाग २: कुटुंबातील इतर सदस्यांची माहिती",
+        sec2Subtitle: "कुटुंब प्रमुख सोडून घरात राहणाऱ्या इतर सदस्यांची संख्या टाका.",
+        lblMemberCount: "इतर सदस्यांची संख्या (कुटुंब प्रमुख सोडून):",
+        addMemberBtn: "+ आणखी एक सदस्य जोडा",
+        submitBtn: "माहिती सबमिट करा",
+        submittingBtn: "माहिती जतन होत आहे...",
+        successTitle: "धन्यवाद!",
+        successMsg: "तुमच्या कुटुंबाची माहिती यशस्वीरित्या नोंदवली गेली आहे.",
+        regIdPrefix: "नोंदणी क्रमांक:",
+        newEntryBtn: "नवीन कुटुंबाची माहिती भरा",
+        errGeneric: "माहिती पाठवताना अडचण आली. कृपया इंटरनेट तपासा आणि पुन्हा प्रयत्न करा.",
+        memberWord: "सदस्य",
+        removeBtn: "काढा",
+        mName: "सदस्याचे नाव",
+        phMName: "पूर्ण नाव",
+        mAge: "वय",
+        mEdu: "शिक्षण",
+        mWork: "काम / व्यवसाय",
+        mMarital: "वैवाहिक स्थिती",
+        selectOpt: "-- निवडा --"
+      },
+      en: {
+        formTitle: "Shirpur City & Taluka Relatives",
+        formSubtitle: "Please fill in accurate details of your family and all members.",
+        sec1Title: "Part 1: Main Family Details",
+        lblVillage: "1. Village Name",
+        phVillage: "e.g., Shirpur",
+        lblHeadName: "2. Head of Family Full Name",
+        phHeadName: "e.g., Rajesh Patil",
+        lblHeadAge: "3. Head's Age",
+        phHeadAge: "e.g., 45",
+        lblMobile: "4. Mobile Number",
+        phMobile: "10-digit mobile number",
+        lblMainWork: "5. Work / Occupation",
+        lblOrg: "Organization / Business Name",
+        phOrg: "e.g., TCS / Own Shop",
+        lblCity: "Working City / Location",
+        phCity: "e.g., Pune, Mumbai, Dhule",
+        lblOtherWork: "Specify Other Work",
+        phOtherWork: "Write what work you do",
+        sec2Title: "Part 2: Other Family Members Details",
+        sec2Subtitle: "Enter the count of other family members (excluding Head of Family).",
+        lblMemberCount: "Number of other members (excluding Head):",
+        addMemberBtn: "+ Add Another Member",
+        submitBtn: "Submit Details",
+        submittingBtn: "Saving details...",
+        successTitle: "Thank You!",
+        successMsg: "Your family details have been recorded successfully.",
+        regIdPrefix: "Registration ID:",
+        newEntryBtn: "Fill Another Family Form",
+        errGeneric: "Error submitting details. Please check your internet and try again.",
+        memberWord: "Member",
+        removeBtn: "Remove",
+        mName: "Member Name",
+        phMName: "Full Name",
+        mAge: "Age",
+        mEdu: "Education",
+        mWork: "Work / Occupation",
+        mMarital: "Marital Status",
+        selectOpt: "-- Select --"
+      }
+    };
+
+    // Dropdown Options: `value` is ALWAYS English for backend consistency
+    const workOptionsHead = [
+      { value: "Farming", mr: "शेती", en: "Farming" },
+      { value: "Job", mr: "नोकरी", en: "Job" },
+      { value: "Business", mr: "व्यवसाय", en: "Business" },
+      { value: "Labor", mr: "मजुरी", en: "Labor" },
+      { value: "Retired", mr: "निवृत्त", en: "Retired" },
+      { value: "Other", mr: "इतर", en: "Other" }
+    ];
+
+    const workOptionsMember = [
+      { value: "Job", mr: "नोकरी", en: "Job" },
+      { value: "Business", mr: "व्यवसाय", en: "Business" },
+      { value: "Farming", mr: "शेती", en: "Farming" },
+      { value: "Student", mr: "विद्यार्थी", en: "Student" },
+      { value: "Homemaker", mr: "गृहिणी", en: "Homemaker" },
+      { value: "Retired", mr: "निवृत्त", en: "Retired" },
+      { value: "Other", mr: "इतर", en: "Other" }
+    ];
+
+    const educationOptions = [
+      { value: "Child (Not in School)", mr: "लहान मूल (शाळेत नाही)", en: "Child (Not in School)" },
+      { value: "Illiterate", mr: "अशिक्षित", en: "Illiterate" },
+      { value: "Primary (1st - 7th)", mr: "प्राथमिक (१ली - ७वी)", en: "Primary (1st - 7th)" },
+      { value: "Secondary (8th - 9th)", mr: "माध्यमिक (८वी - ९वी)", en: "Secondary (8th - 9th)" },
+      { value: "10th Pass", mr: "१०वी पास", en: "10th Pass" },
+      { value: "12th Pass", mr: "१२वी पास", en: "12th Pass" },
+      { value: "Diploma / ITI", mr: "डिप्लोमा / आयटीआय", en: "Diploma / ITI" },
+      { value: "Graduate", mr: "पदवीधर (Graduate)", en: "Graduate" },
+      { value: "Post Graduate", mr: "पदव्युत्तर (Post Graduate)", en: "Post Graduate" },
+      { value: "Other", mr: "इतर", en: "Other" }
+    ];
+
+    const maritalOptions = [
+      { value: "Married", mr: "विवाहित", en: "Married" },
+      { value: "Unmarried", mr: "अविवाहित", en: "Unmarried" },
+      { value: "Widow / Widower", mr: "विधवा / विधुर", en: "Widow / Widower" },
+      { value: "Other", mr: "इतर", en: "Other" }
+    ];
+
     const memberCountInput = document.getElementById("memberCount");
     const membersContainer = document.getElementById("membersContainer");
     const addMemberBtn = document.getElementById("addMemberBtn");
@@ -139,97 +307,119 @@
     const successBox = document.getElementById("successBox");
     const familyIdDisplay = document.getElementById("familyIdDisplay");
 
+    const mainOccupation = document.getElementById("mainOccupation");
+    const headWorkDetails = document.getElementById("headWorkDetails");
+    const headOrg = document.getElementById("headOrg");
+    const headCity = document.getElementById("headCity");
+    const headOtherWorkBox = document.getElementById("headOtherWorkBox");
+    const headOtherWork = document.getElementById("headOtherWork");
+
+    function populateSelect(selectEl, optionsList, preserveValue = true) {
+      const prevVal = preserveValue ? selectEl.value : "";
+      const t = i18n[currentLang];
+      selectEl.innerHTML = `<option value="">${t.selectOpt}</option>` +
+        optionsList.map(opt => `<option value="${opt.value}">${opt[currentLang]}</option>`).join("");
+      if (prevVal) selectEl.value = prevVal;
+    }
+
+    // Section 1 conditional fields for Head's Work
+    mainOccupation.addEventListener("change", () => {
+      const val = mainOccupation.value;
+      const isJobOrBiz = val === "Job" || val === "Business";
+      const isOther = val === "Other";
+
+      headWorkDetails.classList.toggle("hidden", !isJobOrBiz);
+      headOrg.required = isJobOrBiz;
+      headCity.required = isJobOrBiz;
+      if (!isJobOrBiz) {
+        headOrg.value = "";
+        headCity.value = "";
+      }
+
+      headOtherWorkBox.classList.toggle("hidden", !isOther);
+      headOtherWork.required = isOther;
+      if (!isOther) headOtherWork.value = "";
+    });
+
     function createMemberCard(index) {
+      const t = i18n[currentLang];
       const card = document.createElement("div");
       card.className = "member-card bg-slate-50 border border-slate-200 rounded-xl p-4 sm:p-5 space-y-4 relative";
       card.innerHTML = `
         <div class="flex items-center justify-between border-b border-slate-200 pb-2">
-          <h3 class="font-bold text-slate-700 member-title">सदस्य ${index}</h3>
-          <button type="button" class="remove-btn text-xs text-red-600 hover:underline font-medium">काढा (Remove)</button>
+          <h3 class="font-bold text-slate-700 member-title">${t.memberWord} ${index}</h3>
+          <button type="button" class="remove-btn text-xs text-red-600 hover:underline font-medium">${t.removeBtn}</button>
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
           <div class="sm:col-span-2">
-            <label class="block text-xs font-semibold mb-1">सदस्याचे नाव <span class="text-red-500">*</span></label>
-            <input type="text" class="m-name w-full rounded-lg border border-slate-300 px-3 py-2 bg-white text-sm" required placeholder="पूर्ण नाव" />
+            <label class="block text-xs font-semibold mb-1"><span class="lbl-m-name">${t.mName}</span> <span class="text-red-500">*</span></label>
+            <input type="text" class="m-name w-full rounded-lg border border-slate-300 px-3 py-2 bg-white text-sm" required placeholder="${t.phMName}" />
           </div>
           <div>
-            <label class="block text-xs font-semibold mb-1">वय <span class="text-red-500">*</span></label>
-            <input type="number" class="m-age w-full rounded-lg border border-slate-300 px-3 py-2 bg-white text-sm" required min="0" max="120" placeholder="वय" />
+            <label class="block text-xs font-semibold mb-1"><span class="lbl-m-age">${t.mAge}</span> <span class="text-red-500">*</span></label>
+            <input type="number" class="m-age w-full rounded-lg border border-slate-300 px-3 py-2 bg-white text-sm" required min="0" max="120" placeholder="${t.mAge}" />
           </div>
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
           <div>
-            <label class="block text-xs font-semibold mb-1">शिक्षण <span class="text-red-500">*</span></label>
-            <select class="m-education w-full rounded-lg border border-slate-300 px-3 py-2 bg-white text-sm" required>
-              <option value="">-- निवडा --</option>
-              <option value="लहान मूल (शाळेत नाही)">लहान मूल (शाळेत नाही)</option>
-              <option value="अशिक्षित">अशिक्षित</option>
-              <option value="प्राथमिक (१ली - ७वी)">प्राथमिक (१ली - ७वी)</option>
-              <option value="माध्यमिक (८वी - ९वी)">माध्यमिक (८वी - ९वी)</option>
-              <option value="१०वी पास">१०वी पास</option>
-              <option value="१२वी पास">१२वी पास</option>
-              <option value="डिप्लोमा / आयटीआय">डिप्लोमा / आयटीआय</option>
-              <option value="पदवीधर (Graduate)">पदवीधर (Graduate)</option>
-              <option value="पदव्युत्तर (Post Graduate)">पदव्युत्तर (Post Graduate)</option>
-              <option value="इतर">इतर</option>
-            </select>
+            <label class="block text-xs font-semibold mb-1"><span class="lbl-m-edu">${t.mEdu}</span> <span class="text-red-500">*</span></label>
+            <select class="m-education w-full rounded-lg border border-slate-300 px-3 py-2 bg-white text-sm" required></select>
           </div>
-
           <div>
-            <label class="block text-xs font-semibold mb-1">व्यवसाय / काम <span class="text-red-500">*</span></label>
-            <select class="m-occupation w-full rounded-lg border border-slate-300 px-3 py-2 bg-white text-sm" required>
-              <option value="">-- निवडा --</option>
-              <option value="नोकरी">नोकरी</option>
-              <option value="व्यवसाय">व्यवसाय</option>
-              <option value="शेती">शेती</option>
-              <option value="विद्यार्थी">विद्यार्थी</option>
-              <option value="गृहिणी">गृहिणी</option>
-              <option value="निवृत्त">निवृत्त</option>
-              <option value="इतर">इतर</option>
-            </select>
+            <label class="block text-xs font-semibold mb-1"><span class="lbl-m-work">${t.mWork}</span> <span class="text-red-500">*</span></label>
+            <select class="m-occupation w-full rounded-lg border border-slate-300 px-3 py-2 bg-white text-sm" required></select>
           </div>
-
           <div>
-            <label class="block text-xs font-semibold mb-1">वैवाहिक स्थिती <span class="text-red-500">*</span></label>
-            <select class="m-marital w-full rounded-lg border border-slate-300 px-3 py-2 bg-white text-sm" required>
-              <option value="">-- निवडा --</option>
-              <option value="विवाहित">विवाहित</option>
-              <option value="अविवाहित">अविवाहित</option>
-              <option value="विधवा / विधुर">विधवा / विधुर</option>
-              <option value="इतर">इतर</option>
-            </select>
+            <label class="block text-xs font-semibold mb-1"><span class="lbl-m-marital">${t.mMarital}</span> <span class="text-red-500">*</span></label>
+            <select class="m-marital w-full rounded-lg border border-slate-300 px-3 py-2 bg-white text-sm" required></select>
           </div>
         </div>
 
-        <!-- Conditional Work Details (Shown only for नोकरी or व्यवसाय) -->
         <div class="work-details hidden grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2 border-t border-slate-200">
           <div>
-            <label class="block text-xs font-semibold mb-1">कंपनी / संस्था / व्यवसायाचे नाव <span class="text-red-500">*</span></label>
-            <input type="text" class="m-org w-full rounded-lg border border-slate-300 px-3 py-2 bg-white text-sm" placeholder="उदा. TCS / स्वतःचे दुकान" />
+            <label class="block text-xs font-semibold mb-1"><span class="lbl-m-org">${t.lblOrg}</span> <span class="text-red-500">*</span></label>
+            <input type="text" class="m-org w-full rounded-lg border border-slate-300 px-3 py-2 bg-white text-sm" placeholder="${t.phOrg}" />
           </div>
           <div>
-            <label class="block text-xs font-semibold mb-1">कामाचे शहर / ठिकाण <span class="text-red-500">*</span></label>
-            <input type="text" class="m-city w-full rounded-lg border border-slate-300 px-3 py-2 bg-white text-sm" placeholder="उदा. पुणे, मुंबई, धुळे" />
+            <label class="block text-xs font-semibold mb-1"><span class="lbl-m-city">${t.lblCity}</span> <span class="text-red-500">*</span></label>
+            <input type="text" class="m-city w-full rounded-lg border border-slate-300 px-3 py-2 bg-white text-sm" placeholder="${t.phCity}" />
           </div>
         </div>
+
+        <div class="other-work-box hidden pt-2 border-t border-slate-200">
+          <label class="block text-xs font-semibold mb-1"><span class="lbl-m-other">${t.lblOtherWork}</span> <span class="text-red-500">*</span></label>
+          <input type="text" class="m-other-work w-full rounded-lg border border-slate-300 px-3 py-2 bg-white text-sm" placeholder="${t.phOtherWork}" />
+        </div>
       `;
+
+      populateSelect(card.querySelector(".m-education"), educationOptions, false);
+      populateSelect(card.querySelector(".m-occupation"), workOptionsMember, false);
+      populateSelect(card.querySelector(".m-marital"), maritalOptions, false);
 
       const occSelect = card.querySelector(".m-occupation");
       const workDetails = card.querySelector(".work-details");
       const orgInput = card.querySelector(".m-org");
       const cityInput = card.querySelector(".m-city");
+      const otherBox = card.querySelector(".other-work-box");
+      const otherInput = card.querySelector(".m-other-work");
 
       occSelect.addEventListener("change", () => {
-        const needsWorkDetails = occSelect.value === "नोकरी" || occSelect.value === "व्यवसाय";
-        workDetails.classList.toggle("hidden", !needsWorkDetails);
-        orgInput.required = needsWorkDetails;
-        cityInput.required = needsWorkDetails;
-        if (!needsWorkDetails) {
+        const isJobOrBiz = occSelect.value === "Job" || occSelect.value === "Business";
+        const isOther = occSelect.value === "Other";
+
+        workDetails.classList.toggle("hidden", !isJobOrBiz);
+        orgInput.required = isJobOrBiz;
+        cityInput.required = isJobOrBiz;
+        if (!isJobOrBiz) {
           orgInput.value = "";
           cityInput.value = "";
         }
+
+        otherBox.classList.toggle("hidden", !isOther);
+        otherInput.required = isOther;
+        if (!isOther) otherInput.value = "";
       });
 
       card.querySelector(".remove-btn").addEventListener("click", () => {
@@ -242,8 +432,82 @@
     }
 
     function renumberCards() {
+      const t = i18n[currentLang];
       Array.from(membersContainer.children).forEach((card, i) => {
-        card.querySelector(".member-title").textContent = `सदस्य ${i + 1}`;
+        card.querySelector(".member-title").textContent = `${t.memberWord} ${i + 1}`;
+      });
+    }
+
+    function setLanguage(lang) {
+      currentLang = lang;
+      document.documentElement.lang = lang;
+      const t = i18n[lang];
+
+      // Toggle button styles
+      const btnMr = document.getElementById("langMr");
+      const btnEn = document.getElementById("langEn");
+      if (lang === "mr") {
+        btnMr.className = "px-3.5 py-1.5 text-sm font-semibold rounded-lg bg-white text-indigo-700 transition";
+        btnEn.className = "px-3.5 py-1.5 text-sm font-semibold rounded-lg text-indigo-100 hover:text-white transition";
+      } else {
+        btnEn.className = "px-3.5 py-1.5 text-sm font-semibold rounded-lg bg-white text-indigo-700 transition";
+        btnMr.className = "px-3.5 py-1.5 text-sm font-semibold rounded-lg text-indigo-100 hover:text-white transition";
+      }
+
+      // Static labels & placeholders
+      document.title = t.formTitle;
+      document.getElementById("formTitle").textContent = t.formTitle;
+      document.getElementById("formSubtitle").textContent = t.formSubtitle;
+      document.getElementById("sec1Title").textContent = t.sec1Title;
+      document.getElementById("lblVillage").textContent = t.lblVillage;
+      document.getElementById("village").placeholder = t.phVillage;
+      document.getElementById("lblHeadName").textContent = t.lblHeadName;
+      document.getElementById("headName").placeholder = t.phHeadName;
+      document.getElementById("lblHeadAge").textContent = t.lblHeadAge;
+      document.getElementById("headAge").placeholder = t.phHeadAge;
+      document.getElementById("lblMobile").textContent = t.lblMobile;
+      document.getElementById("mobile").placeholder = t.phMobile;
+      document.getElementById("lblMainWork").textContent = t.lblMainWork;
+      document.getElementById("lblHeadOrg").textContent = t.lblOrg;
+      document.getElementById("headOrg").placeholder = t.phOrg;
+      document.getElementById("lblHeadCity").textContent = t.lblCity;
+      document.getElementById("headCity").placeholder = t.phCity;
+      document.getElementById("lblHeadOtherWork").textContent = t.lblOtherWork;
+      document.getElementById("headOtherWork").placeholder = t.phOtherWork;
+
+      document.getElementById("sec2Title").textContent = t.sec2Title;
+      document.getElementById("sec2Subtitle").textContent = t.sec2Subtitle;
+      document.getElementById("lblMemberCount").textContent = t.lblMemberCount;
+      addMemberBtn.textContent = t.addMemberBtn;
+      submitBtn.textContent = t.submitBtn;
+      document.getElementById("successTitle").textContent = t.successTitle;
+      document.getElementById("successMsg").textContent = t.successMsg;
+      document.getElementById("newEntryBtn").textContent = t.newEntryBtn;
+
+      // Update Section 1 dropdown while preserving selected value
+      populateSelect(mainOccupation, workOptionsHead, true);
+
+      // Update all existing member cards while preserving typed/selected values
+      Array.from(membersContainer.children).forEach((card, i) => {
+        card.querySelector(".member-title").textContent = `${t.memberWord} ${i + 1}`;
+        card.querySelector(".remove-btn").textContent = t.removeBtn;
+        card.querySelector(".lbl-m-name").textContent = t.mName;
+        card.querySelector(".m-name").placeholder = t.phMName;
+        card.querySelector(".lbl-m-age").textContent = t.mAge;
+        card.querySelector(".m-age").placeholder = t.mAge;
+        card.querySelector(".lbl-m-edu").textContent = t.mEdu;
+        card.querySelector(".lbl-m-work").textContent = t.mWork;
+        card.querySelector(".lbl-m-marital").textContent = t.mMarital;
+        card.querySelector(".lbl-m-org").textContent = t.lblOrg;
+        card.querySelector(".m-org").placeholder = t.phOrg;
+        card.querySelector(".lbl-m-city").textContent = t.lblCity;
+        card.querySelector(".m-city").placeholder = t.phCity;
+        card.querySelector(".lbl-m-other").textContent = t.lblOtherWork;
+        card.querySelector(".m-other-work").placeholder = t.phOtherWork;
+
+        populateSelect(card.querySelector(".m-education"), educationOptions, true);
+        populateSelect(card.querySelector(".m-occupation"), workOptionsMember, true);
+        populateSelect(card.querySelector(".m-marital"), maritalOptions, true);
       });
     }
 
@@ -267,9 +531,7 @@
       }
     }
 
-    memberCountInput.addEventListener("input", (e) => {
-      syncMemberCards(e.target.value);
-    });
+    memberCountInput.addEventListener("input", (e) => syncMemberCards(e.target.value));
 
     addMemberBtn.addEventListener("click", () => {
       const nextCount = membersContainer.children.length + 1;
@@ -282,12 +544,14 @@
     familyForm.addEventListener("submit", async (e) => {
       e.preventDefault();
       errorBox.classList.add("hidden");
+      const t = i18n[currentLang];
 
       const members = Array.from(membersContainer.children).map((card) => ({
         name: card.querySelector(".m-name").value.trim(),
         age: card.querySelector(".m-age").value,
         education: card.querySelector(".m-education").value,
         occupation: card.querySelector(".m-occupation").value,
+        otherWork: card.querySelector(".m-other-work").value.trim(),
         orgName: card.querySelector(".m-org").value.trim(),
         workCity: card.querySelector(".m-city").value.trim(),
         maritalStatus: card.querySelector(".m-marital").value
@@ -298,12 +562,15 @@
         headName: document.getElementById("headName").value.trim(),
         headAge: document.getElementById("headAge").value,
         mobile: document.getElementById("mobile").value.trim(),
-        mainOccupation: document.getElementById("mainOccupation").value,
+        mainOccupation: mainOccupation.value,
+        headOrgName: headOrg.value.trim(),
+        headWorkCity: headCity.value.trim(),
+        headOtherWork: headOtherWork.value.trim(),
         members: members
       };
 
       submitBtn.disabled = true;
-      submitBtn.textContent = "माहिती जतन होत आहे...";
+      submitBtn.textContent = t.submittingBtn;
 
       try {
         const response = await fetch(SCRIPT_URL, {
@@ -316,22 +583,27 @@
         if (result.status === "success") {
           familyForm.classList.add("hidden");
           successBox.classList.remove("hidden");
-          familyIdDisplay.textContent = `नोंदणी क्रमांक: ${result.familyId}`;
+          familyIdDisplay.textContent = `${t.regIdPrefix} ${result.familyId}`;
           window.scrollTo({ top: 0, behavior: "smooth" });
         } else {
           throw new Error(result.message || "Unknown error");
         }
       } catch (err) {
-        errorBox.textContent = "माहिती पाठवताना अडचण आली. कृपया इंटरनेट तपासा आणि पुन्हा प्रयत्न करा.";
+        errorBox.textContent = t.errGeneric;
         errorBox.classList.remove("hidden");
       } finally {
         submitBtn.disabled = false;
-        submitBtn.textContent = "माहिती सबमिट करा";
+        submitBtn.textContent = t.submitBtn;
       }
     });
 
     function resetForm() {
       familyForm.reset();
+      headWorkDetails.classList.add("hidden");
+      headOtherWorkBox.classList.add("hidden");
+      headOrg.required = false;
+      headCity.required = false;
+      headOtherWork.required = false;
       membersContainer.innerHTML = "";
       memberCountInput.value = 1;
       syncMemberCards(1);
@@ -339,6 +611,8 @@
       familyForm.classList.remove("hidden");
     }
 
+    // Initialize in Marathi
+    populateSelect(mainOccupation, workOptionsHead, false);
     syncMemberCards(1);
   </script>
 </body>
