@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>शिरपुर शहर व तालुका नातेवाईक</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Noto Sans Devanagari', sans-serif;
+    }
+    .member-card {
+      animation: fadeIn 0.2s ease-in-out;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body class="bg-slate-100 text-slate-800 min-h-screen py-6 px-3 sm:px-6">
+
+  <div class="max-w-2xl mx-auto">
+    <!-- Header -->
+    <div class="bg-indigo-700 text-white rounded-t-2xl p-6 shadow-md">
+      <h1 class="text-2xl sm:text-3xl font-bold">शिरपुर शहर व तालुका नातेवाईक</h1>
+      <p class="text-indigo-100 text-sm mt-1">कृपया कुटुंबाची व सर्व सदस्यांची अचूक माहिती मराठीत किंवा इंग्रजीत भरा.</p>
+    </div>
+
+    <!-- Success Screen (Hidden by default) -->
+    <div id="successBox" class="hidden bg-white rounded-b-2xl p-8 shadow-md text-center">
+      <div class="w-16 h-16 bg-emerald-100 text-emerald-600 rounded-full flex items-center justify-center mx-auto mb-4 text-3xl font-bold">✓</div>
+      <h2 class="text-2xl font-bold text-slate-800">धन्यवाद!</h2>
+      <p class="text-slate-600 mt-2">तुमच्या कुटुंबाची माहिती यशस्वीरित्या नोंदवली गेली आहे.</p>
+      <p id="familyIdDisplay" class="text-sm font-medium text-indigo-600 mt-2"></p>
+      <button type="button" onclick="resetForm()" class="mt-6 px-6 py-3 bg-indigo-600 hover:bg-indigo-700 text-white font-semibold rounded-xl transition">
+        नवीन कुटुंबाची माहिती भरा
+      </button>
+    </div>
+
+    <!-- Main Form -->
+    <form id="familyForm" class="bg-white rounded-b-2xl p-5 sm:p-8 shadow-md space-y-8">
+
+      <!-- Section 1: Main Family Details -->
+      <section class="space-y-4">
+        <div class="border-b border-slate-200 pb-2">
+          <h2 class="text-lg font-bold text-indigo-700">भाग १: कुटुंबाची मुख्य माहिती</h2>
+        </div>
+
+        <div>
+          <label class="block text-sm font-semibold mb-1" for="village">१. गावाचे नाव <span class="text-red-500">*</span></label>
+          <input type="text" id="village" required placeholder="उदा. शिरपूर"
+            class="w-full rounded-xl border border-slate-300 px-4 py-2.5 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div class="sm:col-span-2">
+            <label class="block text-sm font-semibold mb-1" for="headName">२. कुटुंब प्रमुखाचे संपूर्ण नाव <span class="text-red-500">*</span></label>
+            <input type="text" id="headName" required placeholder="उदा. राजेश पाटील"
+              class="w-full rounded-xl border border-slate-300 px-4 py-2.5 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+          </div>
+          <div>
+            <label class="block text-sm font-semibold mb-1" for="headAge">३. प्रमुखाचे वय <span class="text-red-500">*</span></label>
+            <input type="number" id="headAge" required min="18" max="120" placeholder="उदा. ४५"
+              class="w-full rounded-xl border border-slate-300 px-4 py-2.5 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-sm font-semibold mb-1" for="mobile">४. मोबाईल नंबर <span class="text-red-500">*</span></label>
+            <input type="tel" id="mobile" required pattern="[0-9]{10}" maxlength="10" placeholder="१० अंकी मोबाईल नंबर"
+              class="w-full rounded-xl border border-slate-300 px-4 py-2.5 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+          </div>
+          <div>
+            <label class="block text-sm font-semibold mb-1" for="mainOccupation">५. कुटुंबाचा मुख्य व्यवसाय <span class="text-red-500">*</span></label>
+            <select id="mainOccupation" required
+              class="w-full rounded-xl border border-slate-300 px-4 py-2.5 bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500">
+              <option value="">-- निवडा --</option>
+              <option value="शेती">शेती</option>
+              <option value="नोकरी">नोकरी</option>
+              <option value="व्यवसाय">व्यवसाय</option>
+              <option value="शेती व व्यवसाय">शेती व व्यवसाय</option>
+              <option value="मजुरी">मजुरी</option>
+              <option value="इतर">इतर</option>
+            </select>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 2: Dynamic Family Members -->
+      <section class="space-y-4">
+        <div class="border-b border-slate-200 pb-2">
+          <h2 class="text-lg font-bold text-indigo-700">भाग २: कुटुंबातील इतर सदस्यांची माहिती</h2>
+          <p class="text-xs text-slate-500 mt-0.5">कुटुंब प्रमुख सोडून घरात राहणाऱ्या इतर सदस्यांची संख्या टाका.</p>
+        </div>
+
+        <div class="bg-indigo-50 border border-indigo-100 rounded-xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <label class="text-sm font-semibold text-indigo-900" for="memberCount">
+            इतर सदस्यांची संख्या (कुटुंब प्रमुख सोडून):
+          </label>
+          <input type="number" id="memberCount" min="0" max="20" value="1"
+            class="w-28 rounded-xl border border-indigo-300 px-3 py-2 text-center font-bold text-lg bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+        </div>
+
+        <!-- Member Cards Container -->
+        <div id="membersContainer" class="space-y-4"></div>
+
+        <!-- Quick Add Member Button -->
+        <button type="button" id="addMemberBtn"
+          class="w-full py-2.5 border-2 border-dashed border-indigo-300 text-indigo-700 font-semibold rounded-xl hover:bg-indigo-50 transition">
+          + आणखी एक सदस्य जोडा
+        </button>
+      </section>
+
+      <!-- Error Message Box -->
+      <div id="errorBox" class="hidden bg-red-50 border border-red-200 text-red-700 px-4 py-3 rounded-xl text-sm"></div>
+
+      <!-- Submit Button -->
+      <button type="submit" id="submitBtn"
+        class="w-full py-3.5 bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-lg rounded-xl shadow-md transition disabled:opacity-60">
+        माहिती सबमिट करा
+      </button>
+    </form>
+  </div>
+
+  <script>
+    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwzZ5WUoljJmMBH_lvfYQXP5GEmb4LvYXYHRyEL7hkQXJaqtZtypjaDYj0IqPJ0Tp_u/exec";
+
+    const memberCountInput = document.getElementById("memberCount");
+    const membersContainer = document.getElementById("membersContainer");
+    const addMemberBtn = document.getElementById("addMemberBtn");
+    const familyForm = document.getElementById("familyForm");
+    const submitBtn = document.getElementById("submitBtn");
+    const errorBox = document.getElementById("errorBox");
+    const successBox = document.getElementById("successBox");
+    const familyIdDisplay = document.getElementById("familyIdDisplay");
+
+    function createMemberCard(index) {
+      const card = document.createElement("div");
+      card.className = "member-card bg-slate-50 border border-slate-200 rounded-xl p-4 sm:p-5 space-y-4 relative";
+      card.innerHTML = `
+        <div class="flex items-center justify-between border-b border-slate-200 pb-2">
+          <h3 class="font-bold text-slate-700 member-title">सदस्य ${index}</h3>
+          <button type="button" class="remove-btn text-xs text-red-600 hover:underline font-medium">काढा (Remove)</button>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div class="sm:col-span-2">
+            <label class="block text-xs font-semibold mb-1">सदस्याचे नाव <span class="text-red-500">*</span></label>
+            <input type="text" class="m-name w-full rounded-lg border border-slate-300 px-3 py-2 bg-white text-sm" required placeholder="पूर्ण नाव" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold mb-1">वय <span class="text-red-500">*</span></label>
+            <input type="number" class="m-age w-full rounded-lg border border-slate-300 px-3 py-2 bg-white text-sm" required min="0" max="120" placeholder="वय" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div>
+            <label class="block text-xs font-semibold mb-1">शिक्षण <span class="text-red-500">*</span></label>
+            <select class="m-education w-full rounded-lg border border-slate-300 px-3 py-2 bg-white text-sm" required>
+              <option value="">-- निवडा --</option>
+              <option value="लहान मूल (शाळेत नाही)">लहान मूल (शाळेत नाही)</option>
+              <option value="अशिक्षित">अशिक्षित</option>
+              <option value="प्राथमिक (१ली - ७वी)">प्राथमिक (१ली - ७वी)</option>
+              <option value="माध्यमिक (८वी - ९वी)">माध्यमिक (८वी - ९वी)</option>
+              <option value="१०वी पास">१०वी पास</option>
+              <option value="१२वी पास">१२वी पास</option>
+              <option value="डिप्लोमा / आयटीआय">डिप्लोमा / आयटीआय</option>
+              <option value="पदवीधर (Graduate)">पदवीधर (Graduate)</option>
+              <option value="पदव्युत्तर (Post Graduate)">पदव्युत्तर (Post Graduate)</option>
+              <option value="इतर">इतर</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold mb-1">व्यवसाय / काम <span class="text-red-500">*</span></label>
+            <select class="m-occupation w-full rounded-lg border border-slate-300 px-3 py-2 bg-white text-sm" required>
+              <option value="">-- निवडा --</option>
+              <option value="नोकरी">नोकरी</option>
+              <option value="व्यवसाय">व्यवसाय</option>
+              <option value="शेती">शेती</option>
+              <option value="विद्यार्थी">विद्यार्थी</option>
+              <option value="गृहिणी">गृहिणी</option>
+              <option value="निवृत्त">निवृत्त</option>
+              <option value="इतर">इतर</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold mb-1">वैवाहिक स्थिती <span class="text-red-500">*</span></label>
+            <select class="m-marital w-full rounded-lg border border-slate-300 px-3 py-2 bg-white text-sm" required>
+              <option value="">-- निवडा --</option>
+              <option value="विवाहित">विवाहित</option>
+              <option value="अविवाहित">अविवाहित</option>
+              <option value="विधवा / विधुर">विधवा / विधुर</option>
+              <option value="इतर">इतर</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Conditional Work Details (Shown only for नोकरी or व्यवसाय) -->
+        <div class="work-details hidden grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2 border-t border-slate-200">
+          <div>
+            <label class="block text-xs font-semibold mb-1">कंपनी / संस्था / व्यवसायाचे नाव <span class="text-red-500">*</span></label>
+            <input type="text" class="m-org w-full rounded-lg border border-slate-300 px-3 py-2 bg-white text-sm" placeholder="उदा. TCS / स्वतःचे दुकान" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold mb-1">कामाचे शहर / ठिकाण <span class="text-red-500">*</span></label>
+            <input type="text" class="m-city w-full rounded-lg border border-slate-300 px-3 py-2 bg-white text-sm" placeholder="उदा. पुणे, मुंबई, धुळे" />
+          </div>
+        </div>
+      `;
+
+      const occSelect = card.querySelector(".m-occupation");
+      const workDetails = card.querySelector(".work-details");
+      const orgInput = card.querySelector(".m-org");
+      const cityInput = card.querySelector(".m-city");
+
+      occSelect.addEventListener("change", () => {
+        const needsWorkDetails = occSelect.value === "नोकरी" || occSelect.value === "व्यवसाय";
+        workDetails.classList.toggle("hidden", !needsWorkDetails);
+        orgInput.required = needsWorkDetails;
+        cityInput.required = needsWorkDetails;
+        if (!needsWorkDetails) {
+          orgInput.value = "";
+          cityInput.value = "";
+        }
+      });
+
+      card.querySelector(".remove-btn").addEventListener("click", () => {
+        card.remove();
+        renumberCards();
+        memberCountInput.value = membersContainer.children.length;
+      });
+
+      return card;
+    }
+
+    function renumberCards() {
+      Array.from(membersContainer.children).forEach((card, i) => {
+        card.querySelector(".member-title").textContent = `सदस्य ${i + 1}`;
+      });
+    }
+
+    function syncMemberCards(targetCount) {
+      let count = parseInt(targetCount, 10);
+      if (isNaN(count) || count < 0) count = 0;
+      if (count > 20) {
+        count = 20;
+        memberCountInput.value = 20;
+      }
+
+      const currentCount = membersContainer.children.length;
+      if (count > currentCount) {
+        for (let i = currentCount + 1; i <= count; i++) {
+          membersContainer.appendChild(createMemberCard(i));
+        }
+      } else if (count < currentCount) {
+        for (let i = currentCount; i > count; i--) {
+          membersContainer.lastElementChild.remove();
+        }
+      }
+    }
+
+    memberCountInput.addEventListener("input", (e) => {
+      syncMemberCards(e.target.value);
+    });
+
+    addMemberBtn.addEventListener("click", () => {
+      const nextCount = membersContainer.children.length + 1;
+      if (nextCount <= 20) {
+        memberCountInput.value = nextCount;
+        syncMemberCards(nextCount);
+      }
+    });
+
+    familyForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      errorBox.classList.add("hidden");
+
+      const members = Array.from(membersContainer.children).map((card) => ({
+        name: card.querySelector(".m-name").value.trim(),
+        age: card.querySelector(".m-age").value,
+        education: card.querySelector(".m-education").value,
+        occupation: card.querySelector(".m-occupation").value,
+        orgName: card.querySelector(".m-org").value.trim(),
+        workCity: card.querySelector(".m-city").value.trim(),
+        maritalStatus: card.querySelector(".m-marital").value
+      }));
+
+      const payload = {
+        village: document.getElementById("village").value.trim(),
+        headName: document.getElementById("headName").value.trim(),
+        headAge: document.getElementById("headAge").value,
+        mobile: document.getElementById("mobile").value.trim(),
+        mainOccupation: document.getElementById("mainOccupation").value,
+        members: members
+      };
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = "माहिती जतन होत आहे...";
+
+      try {
+        const response = await fetch(SCRIPT_URL, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify(payload)
+        });
+
+        const result = await response.json();
+        if (result.status === "success") {
+          familyForm.classList.add("hidden");
+          successBox.classList.remove("hidden");
+          familyIdDisplay.textContent = `नोंदणी क्रमांक: ${result.familyId}`;
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        } else {
+          throw new Error(result.message || "Unknown error");
+        }
+      } catch (err) {
+        errorBox.textContent = "माहिती पाठवताना अडचण आली. कृपया इंटरनेट तपासा आणि पुन्हा प्रयत्न करा.";
+        errorBox.classList.remove("hidden");
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = "माहिती सबमिट करा";
+      }
+    });
+
+    function resetForm() {
+      familyForm.reset();
+      membersContainer.innerHTML = "";
+      memberCountInput.value = 1;
+      syncMemberCards(1);
+      successBox.classList.add("hidden");
+      familyForm.classList.remove("hidden");
+    }
+
+    syncMemberCards(1);
+  </script>
+</body>
+</html>
