@@ -450,4 +450,169 @@
       const btnMr = document.getElementById("langMr");
       const btnEn = document.getElementById("langEn");
       if (lang === "mr") {
-        btnMr.className = "px-3.5 py-1.5 text-sm font-semibold rounded-lg bg-[#FFFCE1] text-[#3B281B]
+        btnMr.className = "px-3.5 py-1.5 text-sm font-semibold rounded-lg bg-[#FFFCE1] text-[#3B281B] shadow-sm transition";
+        btnEn.className = "px-3.5 py-1.5 text-sm font-semibold rounded-lg text-[#5C3D28] hover:text-[#3B281B] transition";
+      } else {
+        btnEn.className = "px-3.5 py-1.5 text-sm font-semibold rounded-lg bg-[#FFFCE1] text-[#3B281B] shadow-sm transition";
+        btnMr.className = "px-3.5 py-1.5 text-sm font-semibold rounded-lg text-[#5C3D28] hover:text-[#3B281B] transition";
+      }
+
+      document.title = t.formTitle;
+      document.getElementById("formTitle").textContent = t.formTitle;
+      document.getElementById("formSubtitle").textContent = t.formSubtitle;
+      document.getElementById("sec1Title").textContent = t.sec1Title;
+      document.getElementById("lblVillage").textContent = t.lblVillage;
+      document.getElementById("village").placeholder = t.phVillage;
+      document.getElementById("lblHeadName").textContent = t.lblHeadName;
+      document.getElementById("headName").placeholder = t.phHeadName;
+      document.getElementById("lblHeadAge").textContent = t.lblHeadAge;
+      document.getElementById("headAge").placeholder = t.phHeadAge;
+      document.getElementById("lblMobile").textContent = t.lblMobile;
+      document.getElementById("mobile").placeholder = t.phMobile;
+      document.getElementById("lblMainWork").textContent = t.lblMainWork;
+      document.getElementById("lblHeadOrg").textContent = t.lblOrg;
+      document.getElementById("headOrg").placeholder = t.phOrg;
+      document.getElementById("lblHeadCity").textContent = t.lblCity;
+      document.getElementById("headCity").placeholder = t.phCity;
+      document.getElementById("lblHeadOtherWork").textContent = t.lblOtherWork;
+      document.getElementById("headOtherWork").placeholder = t.phOtherWork;
+
+      document.getElementById("sec2Title").textContent = t.sec2Title;
+      document.getElementById("sec2Subtitle").textContent = t.sec2Subtitle;
+      document.getElementById("lblMemberCount").textContent = t.lblMemberCount;
+      addMemberBtn.textContent = t.addMemberBtn;
+      submitBtn.textContent = t.submitBtn;
+      document.getElementById("successTitle").textContent = t.successTitle;
+      document.getElementById("successMsg").textContent = t.successMsg;
+      document.getElementById("newEntryBtn").textContent = t.newEntryBtn;
+
+      populateSelect(mainOccupation, workOptionsHead, true);
+
+      Array.from(membersContainer.children).forEach((card, i) => {
+        card.querySelector(".member-title").textContent = `${t.memberWord} ${i + 1}`;
+        card.querySelector(".remove-btn").textContent = t.removeBtn;
+        card.querySelector(".lbl-m-name").textContent = t.mName;
+        card.querySelector(".m-name").placeholder = t.phMName;
+        card.querySelector(".lbl-m-age").textContent = t.mAge;
+        card.querySelector(".m-age").placeholder = t.mAge;
+        card.querySelector(".lbl-m-edu").textContent = t.mEdu;
+        card.querySelector(".lbl-m-work").textContent = t.mWork;
+        card.querySelector(".lbl-m-marital").textContent = t.mMarital;
+        card.querySelector(".lbl-m-org").textContent = t.lblOrg;
+        card.querySelector(".m-org").placeholder = t.phOrg;
+        card.querySelector(".lbl-m-city").textContent = t.lblCity;
+        card.querySelector(".m-city").placeholder = t.phCity;
+        card.querySelector(".lbl-m-other").textContent = t.lblOtherWork;
+        card.querySelector(".m-other-work").placeholder = t.phOtherWork;
+
+        populateSelect(card.querySelector(".m-education"), educationOptions, true);
+        populateSelect(card.querySelector(".m-occupation"), workOptionsMember, true);
+        populateSelect(card.querySelector(".m-marital"), maritalOptions, true);
+      });
+    }
+
+    function syncMemberCards(targetCount) {
+      let count = parseInt(targetCount, 10);
+      if (isNaN(count) || count < 0) count = 0;
+      if (count > 20) {
+        count = 20;
+        memberCountInput.value = 20;
+      }
+
+      const currentCount = membersContainer.children.length;
+      if (count > currentCount) {
+        for (let i = currentCount + 1; i <= count; i++) {
+          membersContainer.appendChild(createMemberCard(i));
+        }
+      } else if (count < currentCount) {
+        for (let i = currentCount; i > count; i--) {
+          membersContainer.lastElementChild.remove();
+        }
+      }
+    }
+
+    memberCountInput.addEventListener("input", (e) => syncMemberCards(e.target.value));
+
+    addMemberBtn.addEventListener("click", () => {
+      const nextCount = membersContainer.children.length + 1;
+      if (nextCount <= 20) {
+        memberCountInput.value = nextCount;
+        syncMemberCards(nextCount);
+      }
+    });
+
+    familyForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      errorBox.classList.add("hidden");
+      const t = i18n[currentLang];
+
+      const members = Array.from(membersContainer.children).map((card) => ({
+        name: card.querySelector(".m-name").value.trim(),
+        age: card.querySelector(".m-age").value,
+        education: getSelectedLabel(card.querySelector(".m-education")),
+        occupation: getSelectedLabel(card.querySelector(".m-occupation")),
+        otherWork: card.querySelector(".m-other-work").value.trim(),
+        orgName: card.querySelector(".m-org").value.trim(),
+        workCity: card.querySelector(".m-city").value.trim(),
+        maritalStatus: getSelectedLabel(card.querySelector(".m-marital"))
+      }));
+
+      const payload = {
+        village: document.getElementById("village").value.trim(),
+        headName: document.getElementById("headName").value.trim(),
+        headAge: document.getElementById("headAge").value,
+        mobile: document.getElementById("mobile").value.trim(),
+        mainOccupation: getSelectedLabel(mainOccupation),
+        headOrgName: headOrg.value.trim(),
+        headWorkCity: headCity.value.trim(),
+        headOtherWork: headOtherWork.value.trim(),
+        members: members
+      };
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = t.submittingBtn;
+
+      try {
+        const response = await fetch(SCRIPT_URL, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify(payload)
+        });
+
+        const result = await response.json();
+        if (result.status === "success") {
+          familyForm.classList.add("hidden");
+          successBox.classList.remove("hidden");
+          familyIdDisplay.textContent = `${t.regIdPrefix} ${result.familyId}`;
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        } else {
+          throw new Error(result.message || "Unknown error");
+        }
+      } catch (err) {
+        errorBox.textContent = t.errGeneric;
+        errorBox.classList.remove("hidden");
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = t.submitBtn;
+      }
+    });
+
+    function resetForm() {
+      familyForm.reset();
+      headWorkDetails.classList.add("hidden");
+      headOtherWorkBox.classList.add("hidden");
+      headOrg.required = false;
+      headCity.required = false;
+      headOtherWork.required = false;
+      membersContainer.innerHTML = "";
+      memberCountInput.value = 1;
+      syncMemberCards(1);
+      successBox.classList.add("hidden");
+      familyForm.classList.remove("hidden");
+    }
+
+    populateSelect(mainOccupation, workOptionsHead, false);
+    syncMemberCards(1);
+  </script>
+</body>
+</html>
